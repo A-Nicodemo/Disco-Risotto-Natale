@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Backoffice · Disco Risotto Christmas</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<style>
+  :root{--bg:#0c1a14;--card:#13261d;--line:#24402f;--txt:#fbf3e4;--mut:#a9bbb0;--acc:#E0453A;--gold:#E8C36A;--err:#ff7b6b;--ok:#4ade80;--warn:#fbbf24;--info:#60a5fa}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 system-ui,-apple-system,Inter,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:12px 14px 60px}
+  h1{font-size:20px;margin:6px 0 14px}
+  .login{max-width:320px;margin:18vh auto 0;text-align:center;padding:0 16px}
+  .login .tree{font-size:56px}
+  .login input{font-size:28px;letter-spacing:10px;text-align:center}
+  input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font:16px system-ui,sans-serif}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
+  textarea{min-height:70px;resize:vertical}
+  button{font:600 15px system-ui,sans-serif;border-radius:10px;border:0;padding:11px 14px;cursor:pointer;background:var(--acc);color:#fff}
+  button.sec{background:var(--card);color:var(--txt);border:1.5px solid var(--line)}
+  button.sm,a.btn-a{padding:7px 10px;font-size:13px}
+  a.btn-a{display:inline-block;font-weight:600;border-radius:10px;background:var(--card);color:var(--txt);border:1.5px solid var(--line);text-decoration:none}
+  .ph{font-size:12px;color:var(--mut);margin:-4px 0 10px;line-height:1.5}
+  .ph code{color:var(--gold)}
+  button.danger{background:transparent;color:var(--err);border:1.5px solid #ff7b6b55}
+  button[disabled]{opacity:.5}
+  .tabs{display:flex;gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3}
+  .tabs button{flex:1;background:var(--card);color:var(--mut);border:1.5px solid var(--line);padding:10px 6px}
+  .tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+  .bar{display:flex;gap:8px;margin:8px 0}
+  .bar input{flex:1}
+  .bar select{width:auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+  .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .nm{font-weight:700;font-size:16px}
+  .mut{color:var(--mut);font-size:13px}
+  .id{font:600 13px ui-monospace,Menlo,monospace;color:var(--gold)}
+  .tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+  .t-Pagato{background:#14532d;color:var(--ok)}
+  .t-In{background:#422006;color:var(--warn)}
+  .t-Da{background:#1e3a5f;color:var(--info)}
+  .t-Annullata{background:#3f1d1d;color:var(--err)}
+  .in{background:#14532d;color:var(--ok)}
+  .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .det{margin-top:8px;font-size:13px;color:var(--mut);display:none}
+  .det.show{display:block}
+  .det b{color:var(--txt);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .kpi b{display:block;font-size:26px}
+  .kpi span{color:var(--mut);font-size:13px}
+  table{width:100%;border-collapse:collapse;margin-bottom:16px}
+  td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+  td.r{text-align:right}
+  h3{font-size:15px;margin:22px 0 8px;color:var(--gold);text-transform:uppercase;letter-spacing:.5px}
+  .f{margin-bottom:10px}
+  .f label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:var(--mut)}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+  .item .row{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:8px}
+  .item .lbl{font-size:12px;color:var(--mut);font-weight:600;margin:4px 0}
+  .chk{display:flex;align-items:center;gap:8px;font-size:14px}
+  .chk input{width:20px;height:20px;accent-color:var(--acc)}
+  .secret{border:1.5px dashed var(--gold);border-radius:14px;padding:12px;margin-top:6px}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:9;display:none;max-width:90vw}
+  .hidden{display:none!important}
+  .empty{text-align:center;color:var(--mut);padding:30px}
+  /* schermata scansione QR */
+  #scan{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff}
+  #scan.ok{background:#15803d}#scan.no{background:#b91c1c}#scan.wait{background:#1f2937}
+  #scan .es{font-size:44px;font-weight:800;line-height:1.1}
+  #scan .who{font-size:26px;font-weight:700;margin-top:14px}
+  #scan .dt{font-size:17px;margin-top:8px;opacity:.95;white-space:pre-line}
+  #scan button{margin-top:28px;background:#fff;color:#111;font-size:17px;padding:14px 28px}
+</style>
+</head>
+<body>
+
+<div id="login" class="login">
+  <div class="tree">🎄</div>
+  <h1>Backoffice</h1>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" maxlength="8">
+  <button style="width:100%;margin-top:10px" onclick="doLogin()">Entra</button>
+  <p class="mut" id="loginErr"></p>
+</div>
+
+<div id="scan" class="hidden"><div class="es" id="scEs"></div><div class="who" id="scWho"></div><div class="dt" id="scDt"></div><button onclick="closeScan()">Chiudi</button></div>
+
+<div id="app" class="wrap hidden">
+  <div class="top"><h1 id="evTitle">Backoffice</h1><div><button class="sec sm" onclick="load()">↻ Aggiorna</button> <button class="sec sm" onclick="logout()">Esci</button></div></div>
+  <div class="tabs">
+    <button class="on" data-t="list">Prenotazioni</button>
+    <button data-t="sum">Riepilogo</button>
+    <button data-t="cfg">Impostazioni</button>
+  </div>
+
+  <section id="t-list">
+    <div class="bar">
+      <input id="q" placeholder="Cerca nome, codice, telefono…" autocomplete="off">
+      <select id="fs"><option value="">Tutti</option><option>In attesa</option><option>Da verificare</option><option>Pagato</option><option>Annullata</option><option value="_in">Entrati</option><option value="_out">Pagati non entrati</option></select>
+    </div>
+    <div id="syncBox" class="hidden" style="margin:6px 0 10px"><button class="sec sm" id="syncBtn" onclick="syncStripe()">💳 Verifica pagamenti Stripe</button> <span class="mut">segna da solo come Pagato chi ha pagato</span></div>
+    <div class="mut" id="cnt"></div>
+    <div id="rows"></div>
+  </section>
+
+  <section id="t-sum" class="hidden"></section>
+
+  <section id="t-cfg" class="hidden">
+    <h3>Evento</h3>
+    <div class="f"><label>Titolo</label><input data-k="evento_titolo"></div>
+    <div class="f"><label>Sottotitolo</label><input data-k="evento_sottotitolo"></div>
+    <div class="f"><label>Data (testo libero)</label><input data-k="evento_data" placeholder="Sabato 20 dicembre 2026"></div>
+    <div class="f"><label>Orario</label><input data-k="evento_ora"></div>
+    <div class="f"><label>Luogo pubblico (NON la location segreta)</label><input data-k="evento_luogo" placeholder="Pisticci · location segreta"></div>
+    <div class="f"><label>Descrizione</label><textarea data-k="evento_descrizione"></textarea></div>
+    <div class="f"><label>Immagine / locandina (nome del file caricato su GitHub o URL)</label><input data-k="immagine_url" placeholder="locandina.jpg"></div>
+    <div class="f"><label>Mostra il logo in alto</label><select data-k="mostra_logo"><option value="NO">NO</option><option value="SI">SI</option></select></div>
+    <div class="f"><label>Logo (nome file o URL)</label><input data-k="logo_url" placeholder="logo.png"></div>
+    <div class="f"><label>Colore principale</label><input data-k="colore_accento" type="color" style="height:46px;padding:4px"></div>
+
+    <h3>Posti e apertura</h3>
+    <p class="ph">La capienza non viene mai mostrata al pubblico. Quando le prenotazioni attive (non annullate) arrivano al numero, la pagina mostra il messaggio "al completo".</p>
+    <div class="f"><label>Capienza massima (0 = nessun limite)</label><input data-k="capienza" type="number" inputmode="numeric"></div>
+    <div class="f"><label>Numero massimo di biglietti per prenotazione</label><input data-k="max_biglietti" type="number" inputmode="numeric" min="1"></div>
+    <div class="f"><label>Prenotazioni aperte</label><select data-k="prenotazioni_aperte"><option>SI</option><option>NO</option></select></div>
+    <div class="f"><label>Messaggio quando è al completo</label><textarea data-k="messaggio_completo"></textarea></div>
+    <div class="f"><label>Messaggio quando è chiuso</label><textarea data-k="messaggio_chiuso"></textarea></div>
+    <div class="f"><label>Chiedi indirizzo di residenza (per le ricevute)</label><select data-k="chiedi_indirizzo"><option>SI</option><option>NO</option></select></div>
+
+    <h3>Biglietti e link Stripe</h3>
+    <p class="ph">Con un solo tipo di biglietto il cliente non deve sceglierlo. Il codice prenotazione viene aggiunto al link Stripe da solo. Nel Payment Link di Stripe attiva <b>"Consenti ai clienti di modificare la quantità"</b> (massimo uguale al numero qui sopra): il cliente sceglie lì quanti biglietti pagare e il sistema controlla che l'importo corrisponda.</p>
+    <div id="edBiglietti"></div>
+    <button class="sec sm" onclick="addBiglietto()">+ Aggiungi biglietto</button>
+
+    <h3>Pacchetti food (facoltativi)</h3>
+    <p class="ph">Compaiono solo per i biglietti con la spunta "Include food + drink".</p>
+    <div id="edPacchetti"></div>
+    <button class="sec sm" onclick="addPacchetto()">+ Aggiungi pacchetto</button>
+    <div class="f" style="margin-top:10px"><label>Avviso sotto i pacchetti</label><textarea data-k="avviso_food"></textarea></div>
+    <div class="f"><label>Drink a scelta?</label><select data-k="drink_scelta" onchange="$('#drinkOpts').classList.toggle('hidden',this.value!=='SI')"><option value="NO">NO – drink incluso, nessuna scelta</option><option value="SI">SI – il cliente sceglie il drink</option></select></div>
+    <div class="f"><label>Testo drink incluso (vuoto = non mostrato)</label><input data-k="drink_testo" placeholder="Due drink inclusi"></div>
+    <div class="f" id="drinkOpts"><label>Opzioni drink (una per riga)</label><textarea id="edDrink" style="min-height:110px"></textarea></div>
+
+    <h3>🔒 Location segreta</h3>
+    <div class="secret">
+      <p class="ph">Visibile solo a chi ha pagato, nella pagina del biglietto.</p>
+      <div class="f"><label>Location (indirizzo / descrizione)</label><textarea data-k="location_testo"></textarea></div>
+      <div class="f"><label>Link Google Maps della location</label><input data-k="location_maps" placeholder="https://maps.app.goo.gl/…"></div>
+      <div class="lbl mut" style="font-weight:600;margin:12px 0 6px">Parcheggi (in ordine: se il primo è pieno si va al secondo)</div>
+      <div id="edParcheggi"></div>
+      <button class="sec sm" onclick="PARK.push({nome:'',maps:''});drawPark()">+ Aggiungi parcheggio</button>
+      <div class="f" style="margin-top:10px"><label>Indicazioni a piedi dal parcheggio all'ingresso</label><textarea data-k="indicazioni_testo" style="min-height:100px"></textarea></div>
+      <div class="f"><label>Parola d'ordine al citofono</label><input data-k="parola_ordine"></div>
+      <div class="f"><label>Note extra (facoltativo)</label><textarea data-k="rivela_extra" placeholder="Es. dress code natalizio, porta un maglione brutto…"></textarea></div>
+    </div>
+
+    <h3>Dopo il pagamento</h3>
+    <div class="f"><label>Titolo</label><input data-k="pagato_titolo"></div>
+    <div class="f"><label>Testo</label><textarea data-k="pagato_testo"></textarea></div>
+
+    <h3>Email</h3>
+    <p class="ph">Il pulsante ✉️ Scrivi mail apre Gmail (o l'app di posta sul telefono) già compilato. Segnaposto: <code>{quantita}</code> <code>{totale}</code> <code>{nome}</code> <code>{cognome}</code> <code>{evento}</code> <code>{data}</code> <code>{ora}</code> <code>{biglietto}</code> <code>{codice}</code> <code>{link_biglietto}</code> <code>{link_pagamento}</code></p>
+    <div class="f"><label>Oggetto – chi ha pagato</label><input data-k="email_oggetto"></div>
+    <div class="f"><label>Testo – chi ha pagato (contiene il link al biglietto con location)</label><textarea data-k="email_testo" style="min-height:170px"></textarea></div>
+    <div class="f"><label>Oggetto – chi non ha ancora pagato</label><input data-k="email_oggetto_attesa"></div>
+    <div class="f"><label>Testo – chi non ha ancora pagato (contiene il link di pagamento)</label><textarea data-k="email_testo_attesa" style="min-height:150px"></textarea></div>
+    <div class="f"><label>Email automatica quando il pagamento risulta confermato (dal Gmail dell'account dello script)</label><select data-k="email_auto"><option>NO</option><option>SI</option></select></div>
+
+    <h3>Privacy (titolare)</h3>
+    <div class="f"><label>Nome / ragione sociale</label><input data-k="privacy_titolare"></div>
+    <div class="f"><label>Sede legale</label><input data-k="privacy_sede"></div>
+    <div class="f"><label>Codice fiscale associazione</label><input data-k="privacy_cf"></div>
+    <div class="f"><label>Email di contatto</label><input data-k="privacy_email"></div>
+
+    <button style="width:100%;margin:16px 0" id="saveBtn" onclick="saveCfg()">Salva impostazioni</button>
+
+    <h3>Cambia PIN</h3>
+    <div class="bar"><input id="newPin" type="password" inputmode="numeric" maxlength="8" placeholder="Nuovo PIN (4-8 cifre)"><button class="sec" onclick="changePin()">Cambia</button></div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* Incolla qui lo stesso URL /exec usato in index.html */
+const API_URL = 'https://script.google.com/macros/s/AKfycbxzxg2IkLjup7Cb33sOQbWh8j26yDRN19Bii-Q5o2u02q_4FNTP6NEDsEnPw8B_xVU/exec';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SITE = location.href.split('?')[0].replace(/backoffice\.html$/, '');
+const PK = 'dr_xmas_pin';
+let PIN = '', ROWS = [], CFG = {}, OPEN = new Set(), HAS_STRIPE = false;
+
+function api(params) {
+  return new Promise((resolve, reject) => {
+    const cb = 'cb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+    const s = document.createElement('script');
+    const t = setTimeout(() => { clean(); reject(new Error('Il server non risponde')); }, 30000);
+    function clean() { clearTimeout(t); delete window[cb]; s.remove(); }
+    window[cb] = d => { clean(); resolve(d); };
+    s.onerror = () => { clean(); reject(new Error('Errore di connessione')); };
+    s.src = API_URL + '?' + new URLSearchParams({ ...params, pin: PIN, callback: cb, _: Date.now() });
+    document.body.appendChild(s);
+  });
+}
+function toast(m) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2600); }
+
+/* ---------- LOGIN (il PIN resta salvato sul telefono: serve per scansionare i QR) ---------- */
+const CHECKIN = new URLSearchParams(location.search).get('checkin');
+try { PIN = localStorage.getItem(PK) || ''; } catch (_) {}
+if (PIN) start();
+$('#pin').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+async function doLogin() {
+  PIN = $('#pin').value.trim();
+  try {
+    const r = await api({ action: 'login' });
+    if (!r.ok) throw new Error(r.error);
+    try { localStorage.setItem(PK, PIN); } catch (_) {}
+    start();
+  } catch (e) { $('#loginErr').textContent = e.message; }
+}
+function logout() { try { localStorage.removeItem(PK); } catch (_) {} location.href = SITE + 'backoffice.html'; }
+async function start() {
+  if (CHECKIN) await doScan(CHECKIN);
+  load();
+}
+
+async function load() {
+  try {
+    const r = await api({ action: 'list' });
+    if (!r.ok) throw new Error(r.error);
+    // più recenti in alto, ogni acquirente seguito dai suoi ospiti
+    const g = {}, order = [];
+    r.rows.reverse().forEach(x => { const k = x['Gruppo'] || x['ID']; if (!g[k]) { g[k] = []; order.push(k); } g[k].push(x); });
+    ROWS = order.flatMap(k => g[k].sort((a, b) => (b['Ruolo'] === 'Acquirente') - (a['Ruolo'] === 'Acquirente') || a['ID'].localeCompare(b['ID'])));
+    CFG = r.config; HAS_STRIPE = r.stripe;
+    $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+    $('#evTitle').textContent = CFG.evento_titolo || 'Backoffice';
+    $('#syncBox').classList.toggle('hidden', !HAS_STRIPE);
+    if (!CFG.sito_url || CFG.sito_url !== SITE) api({ action: 'setConfig', key: 'sito_url', value: SITE }).then(() => CFG.sito_url = SITE).catch(() => {});
+    renderList(); renderSum(); fillCfg();
+  } catch (e) {
+    if (/PIN|tentativi/.test(e.message)) { try { localStorage.removeItem(PK); } catch (_) {} }
+    $('#login').classList.remove('hidden'); $('#app').classList.add('hidden');
+    $('#loginErr').textContent = e.message;
+  }
+}
+
+/* ---------- SCANSIONE QR (il QR apre backoffice.html?checkin=ID.TOKEN) ---------- */
+async function doScan(code) {
+  const box = $('#scan');
+  box.className = 'wait'; $('#scEs').textContent = 'Controllo…'; $('#scWho').textContent = ''; $('#scDt').textContent = '';
+  try {
+    const r = await api({ action: 'scan', code });
+    if (r.error === 'PIN errato') throw new Error('PIN errato: entra nel backoffice e scansiona di nuovo.');
+    box.className = r.ok ? 'ok' : 'no';
+    $('#scEs').textContent = r.ok ? '✓ INGRESSO OK' : (r.gia ? '⚠ GIÀ ENTRATO' : '✕ NON VALIDO');
+    $('#scWho').textContent = r.nome || '';
+    $('#scDt').textContent = r.ok ? (r.ruolo ? r.ruolo + '\n' : '') + (r.biglietto || '') + (r.note ? '\n⚠️ ' + r.note : '') : (r.error || '');
+  } catch (e) {
+    box.className = 'no'; $('#scEs').textContent = '✕ ERRORE'; $('#scDt').textContent = e.message;
+  }
+  try { history.replaceState(null, '', SITE + 'backoffice.html'); } catch (_) {}
+}
+function closeScan() { $('#scan').className = 'hidden'; if (PIN) load(); }
+
+/* ---------- TABS ---------- */
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  ['list', 'sum', 'cfg'].forEach(t => $('#t-' + t).classList.toggle('hidden', t !== b.dataset.t));
+});
+
+/* ---------- LISTA ---------- */
+$('#q').addEventListener('input', renderList);
+$('#fs').addEventListener('change', renderList);
+function renderList() {
+  const q = $('#q').value.trim().toLowerCase(), f = $('#fs').value;
+  const list = ROWS.filter(r => {
+    if (f === '_in') { if (!r['Check-in']) return false; }
+    else if (f === '_out') { if (r['Stato'] !== 'Pagato' || r['Check-in']) return false; }
+    else if (f && r['Stato'] !== f) return false;
+    if (!q) return true;
+    return [r['ID'], r['Gruppo'], r['Ruolo'], r['Nome'], r['Cognome'], r['Telefono'], r['Email'], r['Codice fiscale']].join(' ').toLowerCase().includes(q);
+  });
+  $('#cnt').textContent = list.length + ' biglietti';
+  $('#rows').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">Nessuna prenotazione</div>';
+}
+function card(r) {
+  const st = r['Stato'] || 'In attesa', id = esc(r['ID']);
+  const buyer = r['Ruolo'] === 'Acquirente';
+  const grp = groupRows(r);
+  const grpInfo = buyer ? (grp.length > 1 ? '<div class="mut" style="margin-top:4px">👥 Prenotazione per <b style="color:var(--txt)">' + grp.length + ' persone</b> · totale €' + esc(fmt(grp.reduce((t, x) => t + num(x['Prezzo']), 0))) + '<br>' + grp.filter(x => x !== r).map(x => esc(x['Nome'] + ' ' + x['Cognome']) + (x['Check-in'] ? ' ✓' : '')).join(', ') + '</div>' : '')
+    : '<div class="mut" style="margin-top:4px">👤 ' + esc(r['Ruolo']) + ' <span class="id">' + esc(r['Gruppo']) + '</span></div>';
+  const food = r['Pacchetto'] ? '<div class="mut">🍽 ' + esc(r['Pacchetto']) + (r['Drink'] && r['Drink'] !== 'Incluso' ? ' · 🍹 ' + esc(r['Drink']) : '') + '</div>' : '';
+  return '<div class="card"><div class="top"><div><div class="nm">' + esc(r['Nome'] + ' ' + r['Cognome']) + '</div>' +
+    '<div class="id">' + id + '</div></div><div style="text-align:right"><span class="tag t-' + esc(st.split(' ')[0]) + '">' + esc(st) + '</span>' +
+    (r['Check-in'] ? '<br><span class="tag in" style="margin-top:4px">Entrato ' + esc(String(r['Check-in']).slice(11)) + '</span>' : '') + '</div></div>' +
+    '<div class="mut" style="margin-top:6px">🎟 ' + esc(r['Biglietto']) + ' · €' + esc(r['Prezzo']) + '</div>' + grpInfo + food +
+    (r['Email inviata'] ? '<div class="mut" style="margin-top:4px">✉️ Email segnata come inviata il ' + esc(r['Email inviata']) + '</div>' : '') +
+    (/ATTENZIONE/.test(r['Stripe session']) && r['Stato'] !== 'Pagato' ? '<div style="margin-top:4px;color:var(--err);font-size:13px;font-weight:700">💳 ' + esc(String(r['Stripe session']).split(' · ')[1]) + '</div>' : '') +
+    (r['Allergie / note'] ? '<div style="margin-top:4px;color:var(--warn);font-size:13px">⚠️ ' + esc(r['Allergie / note']) + '</div>' : '') +
+    '<div class="det' + (OPEN.has(r['ID']) ? ' show' : '') + '">📞 <b>' + esc(r['Telefono']) + '</b> · ✉️ <b>' + esc(r['Email']) + '</b><br>CF <b>' + esc(r['Codice fiscale']) +
+    '</b><br>Nato/a il ' + esc(r['Data nascita']) + ' a ' + esc(r['Luogo nascita']) +
+    (r['Indirizzo'] ? '<br>Residenza: ' + esc(r['Indirizzo'] + ', ' + r['CAP'] + ' ' + r['Città']) : '') +
+    '<br>Prenotato il ' + esc(r['Data prenotazione']) + (r['Pagato il'] ? '<br>Pagato il ' + esc(r['Pagato il']) : '') +
+    (r['Stripe session'] ? '<br>Stripe: ' + esc(r['Stripe session']) : '') + '</div>' +
+    '<div class="acts">' +
+    (st !== 'Pagato' && st !== 'Annullata' ? '<button class="sm" onclick="setStato(\'' + id + '\',\'Pagato\')">✓ Pagato</button>' : '') +
+    (st === 'Pagato' ? (r['Check-in'] ? '<button class="sec sm" onclick="checkin(\'' + id + '\',\'NO\')">Annulla ingresso</button>'
+                                      : '<button class="sm" onclick="checkin(\'' + id + '\',\'SI\')">→ Segna ingresso</button>') : '') +
+    (buyer && r['Email'] ? '<a class="btn-a" target="_blank" rel="noopener" onclick="mailSent(\'' + id + '\')" href="' + esc(mailLink(r)) + '">✉️ Scrivi mail</a>' : '') +
+    (st === 'Pagato' ? '<button class="sec sm" onclick="copy(ticketLink(rowById(\'' + id + '\')))">🔗 Link biglietto</button>'
+                     : (buyer && st !== 'Annullata' && payLink(r) ? '<button class="sec sm" onclick="copy(payLink(rowById(\'' + id + '\')))">💳 Link pagamento</button>' : '')) +
+    '<button class="sec sm" onclick="toggleDet(\'' + id + '\')">Dettagli</button>' +
+    (st !== 'Annullata' ? '<button class="danger sm" onclick="setStato(\'' + id + '\',\'Annullata\')">Annulla</button>'
+                        : '<button class="sec sm" onclick="setStato(\'' + id + '\',\'In attesa\')">Ripristina</button>') +
+    '</div></div>';
+}
+function rowById(id) { return ROWS.find(x => x['ID'] === id) || {}; }
+function num(v) { return Number(String(v).replace(',', '.')) || 0; }
+function fmt(n) { return n % 1 ? n.toFixed(2).replace('.', ',') : String(n); }
+function groupRows(r) { const g = r['Gruppo'] || r['ID']; return ROWS.filter(x => (x['Gruppo'] || x['ID']) === g && x['Stato'] !== 'Annullata'); }
+function bigOf(r) { try { return JSON.parse(CFG.biglietti || '[]').find(b => b.nome === r['Biglietto']) || {}; } catch (_) { return {}; } }
+function ticketLink(r) { return SITE + '?t=' + r['ID'] + '.' + r['Token']; }
+function payLink(r) {
+  const l = (bigOf(r).stripe || '').trim();
+  if (!l) return '';
+  return l + (l.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(r['ID']) + '&prefilled_email=' + encodeURIComponent(r['Email'] || '');
+}
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); toast('Link copiato'); }
+  catch (_) { prompt('Copia il link:', t); }
+}
+const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
+function mailLink(r) {
+  const big = bigOf(r), paid = r['Stato'] === 'Pagato';
+  const v = {
+    nome: r['Nome'], cognome: r['Cognome'], biglietto: r['Biglietto'], pacchetto: r['Pacchetto'] || '',
+    evento: CFG.evento_titolo || '', data: CFG.evento_data || '', ora: CFG.evento_ora || '',
+    luogo: CFG.evento_luogo || '', codice: r['ID'], link_biglietto: ticketLink(r), link_pagamento: payLink(r) || '(link in arrivo)',
+    quantita: groupRows(r).length || 1, totale: fmt(groupRows(r).reduce((t, x) => t + num(x['Prezzo']), 0))
+  };
+  const fill = t => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+  const to = String(r['Email']).trim();
+  const su = fill(paid ? (big.email_oggetto || CFG.email_oggetto) : CFG.email_oggetto_attesa);
+  const body = fill(paid ? (big.email_testo || CFG.email_testo) : CFG.email_testo_attesa);
+  // computer: Gmail nel browser · telefono: app di posta predefinita
+  if (!IS_MOBILE) return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(body);
+  return 'mailto:' + encodeURIComponent(to).replace(/%40/g, '@') + '?subject=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(body.replace(/\r?\n/g, '\r\n'));
+}
+function mailSent(id) {
+  const r = ROWS.find(x => x['ID'] === id);
+  if (r && r['Stato'] === 'Pagato' && !r['Email inviata']) setTimeout(() => upd(id, 'mail', 'SI', true), 800);
+}
+function toggleDet(id) { OPEN.has(id) ? OPEN.delete(id) : OPEN.add(id); renderList(); }
+
+async function setStato(id, v) {
+  if (v === 'Annullata') {
+    const r = ROWS.find(x => x['ID'] === id), n = r ? groupRows(r).length : 1;
+    if (!confirm(r && r['Ruolo'] === 'Acquirente' && n > 1 ? 'Annullare la prenotazione di ' + r['Nome'] + ' e di tutti i suoi ' + (n - 1) + ' ospiti?' : 'Annullare il biglietto ' + id + '? Il posto torna libero.')) return;
+  }
+  if (v === 'Pagato') {
+    const r = ROWS.find(x => x['ID'] === id);
+    const n = r ? groupRows(r).length : 1;
+    if (r && !confirm('Confermi di aver verificato il pagamento di ' + r['Nome'] + ' ' + r['Cognome'] + (r['Ruolo'] === 'Acquirente' && n > 1 ? ' per ' + n + ' biglietti (€' + fmt(groupRows(r).reduce((t, x) => t + num(x['Prezzo']), 0)) + ')' : '') + ' su Stripe?')) return;
+  }
+  await upd(id, 'stato', v);
+}
+async function checkin(id, v) { await upd(id, 'checkin', v); }
+async function upd(id, field, value, quiet) {
+  try {
+    const r = await api({ action: 'update', id, field, value });
+    if (!r.ok) throw new Error(r.error);
+    (r.rows || []).forEach(nr => { const i = ROWS.findIndex(x => x['ID'] === nr['ID']); if (i >= 0) ROWS[i] = nr; });
+    renderList(); renderSum(); if (!quiet) toast('Salvato');
+  } catch (e) { alert(e.message); }
+}
+async function syncStripe() {
+  const b = $('#syncBtn'); b.disabled = true; b.textContent = 'Verifico…';
+  try {
+    const r = await api({ action: 'syncStripe' });
+    if (!r.ok) throw new Error(r.error);
+    toast((r.aggiornate ? r.aggiornate + ' pagamenti confermati' : 'Nessun nuovo pagamento') + (r.importi_da_controllare ? ' · ' + r.importi_da_controllare + ' con importo sbagliato' : ''));
+    await load();
+  } catch (e) { alert(e.message); }
+  b.disabled = false; b.textContent = '💳 Verifica pagamenti Stripe';
+}
+
+/* ---------- RIEPILOGO ---------- */
+function renderSum() {
+  const act = ROWS.filter(r => r['Stato'] !== 'Annullata');
+  const paid = act.filter(r => r['Stato'] === 'Pagato');
+  const incasso = paid.reduce((s, r) => s + (Number(String(r['Prezzo']).replace(',', '.')) || 0), 0);
+  const cap = parseInt(CFG.capienza || '0', 10) || 0;
+  const count = (arr, k) => arr.reduce((m, r) => { if (r[k]) m[r[k]] = (m[r[k]] || 0) + 1; return m; }, {});
+  const table = (title, obj) => {
+    const keys = Object.keys(obj).sort((a, b) => obj[b] - obj[a]);
+    return keys.length ? '<h3>' + title + '</h3><table>' + keys.map(k => '<tr><td>' + esc(k) + '</td><td class="r"><b>' + obj[k] + '</b></td></tr>').join('') + '</table>' : '';
+  };
+  $('#t-sum').innerHTML =
+    '<div class="grid">' +
+    '<div class="kpi"><b>' + act.length + (cap ? '<small class="mut" style="font-size:15px"> / ' + cap + '</small>' : '') + '</b><span>Persone (biglietti attivi)</span></div>' +
+    '<div class="kpi"><b>' + paid.length + '</b><span>Biglietti pagati · ' + paid.filter(r => r['Ruolo'] === 'Acquirente').length + ' prenotazioni</span></div>' +
+    '<div class="kpi"><b>€' + incasso.toLocaleString('it-IT') + '</b><span>Incassato (pagate)</span></div>' +
+    '<div class="kpi"><b>' + ROWS.filter(r => r['Check-in']).length + ' <small class="mut" style="font-size:15px">/ ' + paid.length + '</small></b><span>Entrati</span></div></div>' +
+    '<p class="mut">In attesa: ' + act.filter(r => r['Stato'] === 'In attesa').length + ' · Da verificare: ' + act.filter(r => r['Stato'] === 'Da verificare').length + ' · Annullate: ' + (ROWS.length - act.length) + '</p>' +
+    table('Biglietti (pagati)', count(paid, 'Biglietto')) +
+    table('Pacchetti food (pagati)', count(paid, 'Pacchetto')) +
+    (CFG.drink_scelta === 'SI' ? table('Drink (pagati)', count(paid, 'Drink')) : '') +
+    '<h3>Allergie e note (pagati)</h3>' + (paid.filter(r => r['Allergie / note']).map(r => '<div class="card"><b>' + esc(r['Nome'] + ' ' + r['Cognome']) + '</b><br>' + esc(r['Allergie / note']) + '</div>').join('') || '<p class="mut">Nessuna</p>');
+}
+
+/* ---------- IMPOSTAZIONI ---------- */
+let BIG = [], PAC = [], PARK = [];
+function parse(k) { try { return JSON.parse(CFG[k] || '[]'); } catch (_) { return []; } }
+function fillCfg() {
+  document.querySelectorAll('[data-k]').forEach(el => el.value = CFG[el.dataset.k] || (el.type === 'color' ? '#E0453A' : (el.tagName === 'SELECT' ? el.options[0].value : '')));
+  BIG = parse('biglietti'); PAC = parse('pacchetti'); PARK = parse('parcheggi');
+  $('#edDrink').value = parse('drink').join('\n');
+  $('#drinkOpts').classList.toggle('hidden', (CFG.drink_scelta || 'NO') !== 'SI');
+  drawBig(); drawPac(); drawPark();
+}
+function drawBig() {
+  $('#edBiglietti').innerHTML = BIG.map((b, i) =>
+    '<div class="item"><div class="row"><input placeholder="Nome biglietto" value="' + esc(b.nome) + '" oninput="BIG[' + i + '].nome=this.value">' +
+    '<input placeholder="Prezzo €" inputmode="decimal" value="' + esc(b.prezzo) + '" oninput="BIG[' + i + '].prezzo=this.value"></div>' +
+    '<div class="lbl">Cosa include (mostrato sotto il prezzo)</div><div class="f"><input placeholder="Antipasto, risotto, dolce e due drink" value="' + esc(b.descrizione) + '" oninput="BIG[' + i + '].descrizione=this.value"></div>' +
+    '<div class="lbl">Link di pagamento Stripe</div><div class="f"><input placeholder="https://buy.stripe.com/…" value="' + esc(b.stripe) + '" oninput="BIG[' + i + '].stripe=this.value"></div>' +
+    '<details><summary class="mut" style="cursor:pointer;margin-bottom:6px">Email dedicata a questo biglietto (facoltativa)</summary>' +
+    '<div class="f"><input placeholder="Oggetto (vuoto = quello generale)" value="' + esc(b.email_oggetto || '') + '" oninput="BIG[' + i + '].email_oggetto=this.value"></div>' +
+    '<div class="f"><textarea style="min-height:130px" placeholder="Testo (vuoto = quello generale)" oninput="BIG[' + i + '].email_testo=this.value">' + esc(b.email_testo || '') + '</textarea></div></details>' +
+    '<div class="top" style="margin-top:6px"><label class="chk"><input type="checkbox"' + (b.food ? ' checked' : '') + ' onchange="BIG[' + i + '].food=this.checked">Include food + drink (chiede pacchetto)</label>' +
+    '<button class="danger sm" onclick="if(confirm(\'Eliminare il biglietto?\')){BIG.splice(' + i + ',1);drawBig()}">Elimina</button></div></div>').join('');
+}
+function drawPac() {
+  $('#edPacchetti').innerHTML = PAC.map((p, i) => {
+    const al = Array.isArray(p.allergeni) ? p.allergeni.join(', ') : (p.allergeni || '');
+    return '<div class="item"><div class="lbl">Nome pacchetto</div><div class="f"><input value="' + esc(p.nome) + '" oninput="PAC[' + i + '].nome=this.value"></div>' +
+    '<div class="lbl">Ingredienti / descrizione</div><div class="f"><textarea oninput="PAC[' + i + '].descrizione=this.value">' + esc(p.descrizione) + '</textarea></div>' +
+    '<div class="lbl">Allergeni (vuoto = non mostrato)</div><div class="f"><textarea oninput="PAC[' + i + '].allergeni=this.value">' + esc(al) + '</textarea></div>' +
+    '<div class="top"><div>' + (i > 0 ? '<button class="sec sm" onclick="move(PAC,' + i + ',-1);drawPac()">↑</button> ' : '') + (i < PAC.length - 1 ? '<button class="sec sm" onclick="move(PAC,' + i + ',1);drawPac()">↓</button>' : '') + '</div>' +
+    '<button class="danger sm" onclick="if(confirm(\'Eliminare il pacchetto?\')){PAC.splice(' + i + ',1);drawPac()}">Elimina</button></div></div>';
+  }).join('');
+}
+function drawPark() {
+  $('#edParcheggi').innerHTML = PARK.map((p, i) =>
+    '<div class="item"><div class="lbl">Parcheggio ' + (i + 1) + '</div><div class="f"><input placeholder="Nome (es. Parcheggio piazza Umberto)" value="' + esc(p.nome) + '" oninput="PARK[' + i + '].nome=this.value"></div>' +
+    '<div class="f"><input placeholder="Link Google Maps" value="' + esc(p.maps) + '" oninput="PARK[' + i + '].maps=this.value"></div>' +
+    '<div class="top"><div>' + (i > 0 ? '<button class="sec sm" onclick="move(PARK,' + i + ',-1);drawPark()">↑</button> ' : '') + (i < PARK.length - 1 ? '<button class="sec sm" onclick="move(PARK,' + i + ',1);drawPark()">↓</button>' : '') + '</div>' +
+    '<button class="danger sm" onclick="PARK.splice(' + i + ',1);drawPark()">Elimina</button></div></div>').join('');
+}
+function move(a, i, d) { const t = a[i]; a[i] = a[i + d]; a[i + d] = t; }
+function uid(p) { return p + Math.random().toString(36).slice(2, 7); }
+function addBiglietto() { BIG.push({ id: uid('b'), nome: '', prezzo: '', descrizione: '', stripe: '', food: false }); drawBig(); }
+function addPacchetto() { PAC.push({ id: uid('p'), nome: '', descrizione: '', allergeni: '' }); drawPac(); }
+
+async function saveCfg() {
+  const btn = $('#saveBtn');
+  if (!BIG.length) return alert('Serve almeno un biglietto.');
+  const bad = BIG.find(b => !String(b.nome).trim() || !String(b.prezzo).trim()) || PAC.find(p => !String(p.nome).trim());
+  if (bad) return alert('Ogni biglietto deve avere nome e prezzo, ogni pacchetto un nome.');
+  const linkBad = BIG.find(b => b.stripe && !/^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(b.stripe.trim()));
+  if (linkBad) return alert('Il link Stripe di "' + linkBad.nome + '" non sembra valido (deve iniziare con https://buy.stripe.com/).');
+  const changes = {};
+  document.querySelectorAll('[data-k]').forEach(el => { if ((CFG[el.dataset.k] || '') !== el.value) changes[el.dataset.k] = el.value; });
+  const j = {
+    biglietti: JSON.stringify(BIG.map(b => ({ ...b, stripe: (b.stripe || '').trim() }))),
+    pacchetti: JSON.stringify(PAC),
+    parcheggi: JSON.stringify(PARK.map(p => ({ nome: String(p.nome || '').trim(), maps: String(p.maps || '').trim() }))),
+    drink: JSON.stringify($('#edDrink').value.split('\n').map(s => s.trim()).filter(Boolean))
+  };
+  Object.keys(j).forEach(k => { if (CFG[k] !== j[k]) changes[k] = j[k]; });
+  const keys = Object.keys(changes);
+  if (!keys.length) return toast('Nessuna modifica');
+  btn.disabled = true;
+  try {
+    for (let i = 0; i < keys.length; i++) {
+      btn.textContent = 'Salvataggio ' + (i + 1) + '/' + keys.length + '…';
+      const r = await api({ action: 'setConfig', key: keys[i], value: changes[keys[i]] });
+      if (!r.ok) throw new Error(r.error);
+      CFG[keys[i]] = changes[keys[i]];
+    }
+    toast('Impostazioni salvate');
+    $('#evTitle').textContent = CFG.evento_titolo || 'Backoffice';
+    renderList(); renderSum();
+  } catch (e) { alert('Errore: ' + e.message); }
+  btn.disabled = false; btn.textContent = 'Salva impostazioni';
+}
+
+async function changePin() {
+  const np = $('#newPin').value.trim();
+  if (!/^\d{4,8}$/.test(np)) return alert('Il PIN deve avere da 4 a 8 cifre');
+  try {
+    const r = await api({ action: 'setPin', newPin: np });
+    if (!r.ok) throw new Error(r.error);
+    PIN = np; try { localStorage.setItem(PK, PIN); } catch (_) {}
+    $('#newPin').value = ''; toast('PIN aggiornato');
+  } catch (e) { alert(e.message); }
+}
+</script>
+</body>
+</html>
